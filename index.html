@@ -1,1 +1,744 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#047857">
+<title>PRODUCT-SCAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f4f6f5;--txt:#10231d;--mut:#5b6b66;--line:#e4e9e7;--pri:#047857;--deep:#065f46;--tint:#e7f6f0;--warn:#fff7e0;--wtxt:#6f4b00;--bad:#fdecea;--btxt:#99261b;--shadow:0 1px 2px #10231d0d,0 6px 18px #10231d0d}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Inter,system-ui,Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:calc(86px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:#fffffff2;border-bottom:1px solid var(--line)}
+header div{max-width:760px;margin:auto;display:flex;align-items:center;gap:8px;padding:9px 14px}
+.logo{flex:1;display:flex;align-items:center;gap:8px;border:0;padding:0;background:none;font-weight:800;letter-spacing:.02em;justify-content:flex-start}
+.logo .ic{width:34px;height:34px;padding:6px;border-radius:10px;background:var(--pri);color:#fff}
+header .icon{min-height:40px;width:40px}
+main{max-width:760px;margin:auto;padding:14px;animation:in .22s ease-out}
+@keyframes in{from{opacity:.3;transform:translateY(6px)}}
+h1{font-size:1.3rem;line-height:1.25;margin:2px 0 4px;letter-spacing:-.02em}
+h2{font-size:1rem;margin:0 0 8px}.title{margin:18px 0 8px}
+.lead{margin:0 0 12px;color:var(--mut)}
+.card{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:12px;border:1px solid var(--line);background:#fff;padding:10px 12px;min-height:46px;max-width:100%}
+input,select,textarea{width:100%;margin:4px 0 10px;background:var(--soft)}
+label{font-weight:500;font-size:.92rem;display:block}
+button{cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .12s,background .2s}
+button:active{transform:scale(.97)}button:disabled{opacity:.55}
+button.p{background:var(--pri);color:#fff;border-color:var(--pri)}
+button.d{color:var(--btxt);background:var(--bad);border-color:var(--bad)}
+button.icon{padding:0;width:46px;flex:none}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 130px}
+.mut{color:var(--mut);font-size:.85rem}
+.warn,.bad,.info{border-radius:12px;padding:10px 12px;margin:8px 0;font-size:.9rem}
+.warn{background:var(--warn);color:var(--wtxt)}.bad{background:var(--bad);color:var(--btxt)}.info{background:var(--tint)}
+a{color:var(--pri)}.hidden{display:none!important}
+.hero-box{background:linear-gradient(135deg,#047857,#065f46);color:#fff;border-radius:22px;padding:20px 18px;margin-bottom:12px}
+.hero-box p{margin:4px 0 14px;opacity:.92}.hero-box button{width:100%;color:var(--deep);border:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:13px;border-radius:18px;box-shadow:var(--shadow)}
+.tile .ic{color:var(--pri);width:24px;height:24px;margin-bottom:5px}.tile span{font-size:.78rem;color:var(--mut);font-weight:400}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:8px}
+.kpi{background:var(--soft);border-radius:16px;padding:12px;overflow-wrap:anywhere}.kpi b{display:block;font-size:1.2rem;color:var(--deep)}.kpi span{font-size:.76rem;color:var(--mut)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}.chips.wrap{flex-wrap:wrap}
+.chips button{flex:none;min-height:40px;border-radius:99px;font-size:.85rem;background:var(--soft)}
+.chips button[aria-pressed=true]{background:var(--pri);color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);padding:4px;border-radius:15px;margin-bottom:14px}
+.seg button{border:0;background:none;font-size:.85rem;padding:6px}.seg button[aria-pressed=true]{background:#fff;color:var(--pri);box-shadow:var(--shadow)}
+.hello{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:10px}.hello>div{min-width:0;overflow-wrap:anywhere}.hello p{margin:0}.hello button{font-size:.8rem;flex:none}
+.bar{display:grid;grid-template-columns:105px 1fr auto;gap:8px;align-items:center;font-size:.85rem;margin:6px 0}.bar i{display:block;height:8px;border-radius:9px;background:var(--pri)}
+#viewer{position:relative;aspect-ratio:4/3;max-height:52vh;width:100%;background:#0b1f19;border-radius:16px;overflow:hidden;margin-bottom:10px}
+#viewer video{width:100%;height:100%;object-fit:cover;display:none}#viewer.on video{display:block}
+.frame{position:absolute;inset:22% 8%;border:2px solid #6ee7b7;border-radius:14px;pointer-events:none}
+#viewer.on .frame::after{content:"";position:absolute;left:6%;right:6%;height:2px;background:#6ee7b7;animation:sweep 2s ease-in-out infinite alternate}
+@keyframes sweep{from{top:8%}to{top:92%}}
+.idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#d1fae5;font-size:.82rem;text-align:center;padding:10px}.idle .ic{width:42px;height:42px}#viewer.on .idle{display:none}
+.file{display:flex;gap:8px;align-items:center;justify-content:center;border:1.5px dashed #9dd5c0;border-radius:14px;padding:14px;background:var(--tint);color:var(--deep);cursor:pointer;position:relative}
+.file input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.file:focus-within{outline:3px solid #f59e0b}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+.check{display:flex;gap:10px;margin-top:14px}.check input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--pri)}
+.item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item img,.thumb{width:52px;height:52px;object-fit:contain;background:var(--soft);border:1px solid var(--line);border-radius:12px;flex:none}
+.thumb{display:grid;place-items:center;color:var(--mut)}
+.item>div{flex:1 1 130px;min-width:0}.item button{flex:none;min-height:42px;font-size:.85rem}.item button.icon{width:42px}
+.badge{display:inline-block;background:var(--tint);color:var(--deep);border-radius:99px;padding:2px 10px;font-size:.76rem;font-weight:600}
+.hero{width:100%;max-height:200px;object-fit:contain;background:var(--soft);border-radius:14px}
+dl{margin:0}dt{font-size:.76rem;color:var(--mut);margin-top:9px;border-top:1px solid var(--line);padding-top:8px}dd{margin:0;font-weight:500}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%;table-layout:fixed}table.wide{min-width:500px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;font-size:.82rem;overflow-wrap:anywhere}th{color:var(--mut);font-weight:600}
+nav{position:fixed;z-index:6;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px #10231d0f}
+nav button{flex-direction:column;gap:2px;border:0;background:none;padding:7px 0;min-height:62px;font-size:.68rem;color:var(--mut);min-width:0}
+nav button[aria-current=page]{color:var(--pri)}
+nav button.main .ic{width:46px;height:46px;padding:11px;margin-top:-24px;border-radius:50%;background:var(--pri);color:#fff;border:3px solid #fff;box-shadow:0 4px 14px #04785766}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div><button class="logo" data-go="home" id="logo"></button><button class="icon" data-go="compare" id="hcompare" aria-label="Comparer"></button><button class="icon" data-go="ceo" id="hceo" aria-label="Espace CEO"></button></div></header>
+<main id="app" aria-live="polite"></main>
+<nav id="nav" aria-label="Menu principal"></nav>
 
+<script src="config.js"></script>
+<script>
+"use strict";
+const CATS=["Alimentaire","Cosmétique","Pharmaceutique","Hygiène","Entretien","Électronique","Textile","Bébé","Ménager","Autres"];
+const SOURCES=[
+ {id:"food",nom:"Open Food Facts",base:"https://world.openfoodfacts.org",cat:"Alimentaire"},
+ {id:"beauty",nom:"Open Beauty Facts",base:"https://world.openbeautyfacts.org",cat:"Cosmétique"},
+ {id:"products",nom:"Open Products Facts",base:"https://world.openproductsfacts.org",cat:"Autres"},
+ {id:"pet",nom:"Open Pet Food Facts",base:"https://world.openpetfoodfacts.org",cat:"Autres"}
+];
+const ALG={milk:"lait",gluten:"gluten",eggs:"œufs",nuts:"fruits à coque",peanuts:"arachides",soybeans:"soja",fish:"poisson",crustaceans:"crustacés",molluscs:"mollusques",celery:"céleri",mustard:"moutarde","sesame-seeds":"graines de sésame","sulphur-dioxide-and-sulphites":"anhydride sulfureux et sulfites",lupin:"lupin"};
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const val=v=>v?esc(v):'<span class="mut">Non renseigné</span>';
+const httpsUrl=u=>typeof u==="string"&&/^https:\/\//i.test(u)?u:"";
+const date=t=>t?new Date(t).toLocaleString("fr-FR"):"";
+
+/* ---------- Stockage local ---------- */
+const memory={};
+let storageOK=true;
+function load(k,def){try{const v=localStorage.getItem("ps_"+k);return v?JSON.parse(v):(memory[k]??def)}catch(e){storageOK=false;return memory[k]??def}}
+function save(k,v){memory[k]=v;try{localStorage.setItem("ps_"+k,JSON.stringify(v))}catch(e){storageOK=false;alert("Impossible d'enregistrer sur ce téléphone (stockage bloqué ou plein).")}}
+let history_=load("history",[]), favs=load("favs",[]), locals=load("locals",{}), saved=load("saved",{});
+let compare=[], current=null, view="home", ceoOpen=false, token=0;
+
+/* ---------- Codes ---------- */
+function validGTIN(c){
+  if(!/^(\d{8}|\d{12}|\d{13}|\d{14})$/.test(c))return false;
+  const d=c.split("").map(Number), k=d.pop();
+  const s=d.reverse().reduce((a,n,i)=>a+n*(i%2?1:3),0);
+  return (10-s%10)%10===k;
+}
+function readCode(raw){
+  const t=String(raw).trim();
+  const digits=t.replace(/\s/g,"");
+  if(/^\d{6,14}$/.test(digits))return {code:digits};
+  /* QR au format GS1 Digital Link : .../01/<GTIN> */
+  const m=/^https?:\/\/[^?#]+\/01\/(\d{8,14})(?:[\/?#]|$)/i.exec(t);
+  if(m){let c=m[1];if(c.length===14&&c[0]==="0")c=c.slice(1);return {code:c,url:t}}
+  return {text:t};
+}
+
+/* ---------- Réseau ---------- */
+async function getJSON(url){
+  const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),12000);
+  try{
+    const r=await fetch(url,{signal:ctl.signal});
+    let data=null;try{data=await r.json()}catch(e){}
+    return {status:r.status,data};
+  }finally{clearTimeout(timer)}
+}
+function normalise(p,src,code){
+  const list=a=>(Array.isArray(a)?a:[]).map(x=>{const k=String(x).replace(/^en:/,"");return ALG[k]||k.replace(/-/g," ")}).join(", ");
+  const n=p.nutriments||{};
+  const nut=[["Énergie (kcal)","energy-kcal_100g"],["Matières grasses (g)","fat_100g"],["dont saturées (g)","saturated-fat_100g"],["Glucides (g)","carbohydrates_100g"],["dont sucres (g)","sugars_100g"],["Fibres (g)","fiber_100g"],["Protéines (g)","proteins_100g"],["Sel (g)","salt_100g"]]
+    .filter(([,k])=>n[k]!==undefined&&n[k]!=="").map(([l,k])=>[l,String(n[k])]);
+  return {code,source:src.nom,url:src.base+"/product/"+encodeURIComponent(code),category:src.cat,date:Date.now(),
+    name:p.product_name_fr||p.product_name||"",brand:p.brands||"",maker:"",
+    origin:p.origins||"",made:p.manufacturing_places||"",sold:p.countries||"",quantity:p.quantity||"",
+    ingredients:p.ingredients_text_fr||p.ingredients_text||"",ingredientsFr:!!p.ingredients_text_fr,
+    allergens:list(p.allergens_tags),traces:list(p.traces_tags),additives:list(p.additives_tags),
+    nutrition:nut,image:httpsUrl(p.image_front_url||p.image_url)};
+}
+async function lookup(code,cat){
+  const order=[...SOURCES];
+  if(cat==="Cosmétique"||cat==="Hygiène")order.unshift(order.splice(1,1)[0]);
+  else if(cat&&cat!=="Alimentaire"&&cat!=="Bébé")order.unshift(order.splice(2,1)[0]);
+  const errors=[];
+  for(const src of order){
+    try{
+      const {status,data}=await getJSON(src.base+"/api/v2/product/"+encodeURIComponent(code)+".json");
+      if(data&&data.status===1&&data.product)return {product:normalise(data.product,src,code),errors};
+      if(!((data&&data.status===0)||status===404))errors.push(src.nom+(status===429?" (trop de requêtes, patientez 1 minute)":" (réponse inattendue "+status+")"));
+    }catch(e){errors.push(src.nom+" (connexion impossible ou délai dépassé)")}
+  }
+  return {product:null,errors};
+}
+/* Rappels : source française uniquement */
+async function recalls(code){
+  const api="https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/rappelconso-v2-gtin-trie/records?limit=20&where=";
+  const bare=code.replace(/^0+/,"");
+  try{
+    let r=await getJSON(api+encodeURIComponent("gtin="+Number(code)));
+    if(r.status===400)r=await getJSON(api+encodeURIComponent('gtin="'+code+'"'));
+    if(r.status!==200||!r.data||!Array.isArray(r.data.results))return {ok:false};
+    const list=r.data.results.filter(x=>String(x.gtin??"").replace(/^0+/,"")===bare);
+    if(r.data.results.length&&!list.length)return {ok:false};
+    return {ok:true,list};
+  }catch(e){return {ok:false}}
+}
+
+/* ---------- Navigation ---------- */
+const TABS=[["home","home","Accueil"],["search","search","Recherche"],["scan","scan","Scanner"],["history","history","Historique"],["favs","star","Favoris"]];
+function go(v){stopCam();token++;view=v;if(v!=="ceo")ceoOpen=false;render();scrollTo(0,0)}
+function render(){
+  $("#nav").innerHTML=TABS.map(([id,i,l])=>`<button data-go="${id}" class="${id==="scan"?"main":""}" ${view===id?'aria-current="page"':""}>${icon(i)}<span>${l}</span></button>`).join("");
+  ({home:vHome,scan:vScan,search:vSearch,history:()=>vList(history_,"Historique des scans","Aucun produit consulté.",true),favs:()=>vList(favs.map(c=>({code:c})),"Favoris","Aucun favori.",false),compare:vCompare,ceo:vCeo,product:vProduct})[view]();
+}
+const catOptions=(sel,first)=>(first?`<option value="">${first}</option>`:"")+CATS.map(c=>`<option ${c===sel?"selected":""}>${c}</option>`).join("");
+
+/* ---------- Scanner ---------- */
+const LIB_URL="https://cdn.jsdelivr.net/npm/barcode-detector@3.2.5/dist/iife/ponyfill.min.js";
+const FORMATS=["ean_13","ean_8","upc_a","upc_e","qr_code","code_128","code_39","itf","data_matrix"];
+let stream=null, camRun=0, lastEngine="aucun";
+function stopCam(){camRun++;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+
+/* Moteur 1 : lecteur du navigateur */
+async function nativeEngine(){
+  if(!("BarcodeDetector" in window))return null;
+  try{
+    const ok=await window.BarcodeDetector.getSupportedFormats();
+    const formats=FORMATS.filter(f=>ok.includes(f));
+    if(!formats.includes("ean_13"))return null;
+    const d=new window.BarcodeDetector({formats});
+    return {nom:"Lecteur du navigateur",qr:formats.includes("qr_code"),read:async c=>(await d.detect(c))[0]?.rawValue||null};
+  }catch(e){return null}
+}
+/* Moteur 2 : bibliothèque de secours (téléchargée seulement si nécessaire) */
+let libPromise=null;
+function libEngine(){
+  libPromise??=new Promise(resolve=>{
+    const s=document.createElement("script");let done=false;
+    const end=v=>{if(done)return;done=true;clearTimeout(t);if(!v){libPromise=null;s.remove()}resolve(v)};
+    const t=setTimeout(()=>end(null),12000);
+    s.src=LIB_URL;s.onerror=()=>end(null);
+    s.onload=async()=>{try{
+      const d=new window.BarcodeDetectionAPI.BarcodeDetector({formats:FORMATS});
+      const probe=document.createElement("canvas");probe.width=probe.height=64;
+      await d.detect(probe); /* vérifie que le module de décodage se charge */
+      end({nom:"Bibliothèque de secours",qr:true,read:async c=>(await d.detect(c))[0]?.rawValue||null});
+    }catch(e){end(null)}};
+    document.head.appendChild(s);
+  });
+  return libPromise;
+}
+/* Moteur 3 : lecteur intégré EAN-13, UPC-A et EAN-8 (pas de QR) */
+const EAN_W=["3211","2221","2122","1411","1132","1231","1114","1312","1213","3112"].map(s=>s.split("").map(Number));
+const EAN_PARITY=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"];
+function eanDigit(r,i,allowG){
+  const total=r[i]+r[i+1]+r[i+2]+r[i+3];let best=null,err=1.6;
+  for(let d=0;d<10;d++)for(const g of allowG?[false,true]:[false]){
+    let e=0,max=0;
+    for(let k=0;k<4;k++){const x=Math.abs(r[i+k]*7/total-EAN_W[d][g?3-k:k]);e+=x;max=Math.max(max,x)}
+    if(e<err&&max<.7){err=e;best={d,g,total}}
+  }
+  return best;
+}
+function eanFromRuns(r,i,half){
+  const unit=(r[i]+r[i+1]+r[i+2])/3;
+  const fits=(from,n,u)=>{for(let k=from;k<from+n;k++)if(!(r[k]>u*.4&&r[k]<u*1.8))return false;return true};
+  const need=3+half*8+5+3;
+  if(i+need>r.length||!fits(i,3,unit)||(r[i-1]??0)<unit*5)return null;
+  let p=i+3,left=[],right=[],parity="";
+  for(let n=0;n<half;n++,p+=4){const m=eanDigit(r,p,half===6);if(!m||Math.abs(m.total/7-unit)>unit*.35)return null;left.push(m.d);parity+=m.g?"G":"L"}
+  if(!fits(p,5,unit))return null;p+=5;
+  for(let n=0;n<half;n++,p+=4){const m=eanDigit(r,p,false);if(!m||Math.abs(m.total/7-unit)>unit*.35)return null;right.push(m.d)}
+  if(!fits(p,3,unit)||(r[p+3]??0)<unit*4)return null;
+  let code=[...left,...right].join("");
+  if(half===6){const first=EAN_PARITY.indexOf(parity);if(first<0)return null;code=first+code}
+  return validGTIN(code)?code:null;
+}
+function eanFromLine(g){
+  const n=g.length,w=Math.max(20,n>>4),dark=new Uint8Array(n);
+  for(let x=0;x<n;x++){
+    let lo=255,hi=0;for(let k=Math.max(0,x-w);k<Math.min(n,x+w);k+=2){if(g[k]<lo)lo=g[k];if(g[k]>hi)hi=g[k]}
+    dark[x]=hi-lo>40&&g[x]<(lo+hi)/2?1:0;
+  }
+  for(const line of [dark,dark.slice().reverse()]){
+    const runs=[];let start=0;
+    for(let x=1;x<=n;x++)if(x===n||line[x]!==line[start]){runs.push(x-start);start=x}
+    /* les barres (sombres) sont une plage sur deux */
+    for(let i=line[0]?2:1;i<runs.length;i+=2){const c=eanFromRuns(runs,i,6)||eanFromRuns(runs,i,4);if(c)return c}
+  }
+  return null;
+}
+function eanFromCanvas(canvas){
+  const {width:w,height:h}=canvas,data=canvas.getContext("2d",{willReadFrequently:true}).getImageData(0,0,w,h).data;
+  const votes={};
+  for(let j=0;j<25;j++){
+    const y=Math.floor(h*(.2+.6*j/24)),g=new Uint8Array(w);
+    for(let x=0;x<w;x++){const o=(y*w+x)*4;g[x]=(data[o]*3+data[o+1]*6+data[o+2])/10}
+    const c=eanFromLine(g);if(c){votes[c]=(votes[c]||0)+1;if(votes[c]>=(c.length===8?4:2))return c}
+  }
+  return null;
+}
+const builtinEngine={nom:"Lecteur intégré (codes EAN et UPC-A, sans QR)",qr:false,read:async c=>eanFromCanvas(c)};
+
+function toCanvas(source,sw,sh,rotate,canvas=document.createElement("canvas")){
+  const k=Math.min(1,1280/Math.max(sw,sh)),w=Math.round(sw*k),h=Math.round(sh*k);
+  canvas.width=rotate?h:w;canvas.height=rotate?w:h;
+  const x=canvas.getContext("2d",{willReadFrequently:true});
+  if(rotate){x.translate(h,0);x.rotate(Math.PI/2)}
+  x.drawImage(source,0,0,w,h);return canvas;
+}
+function cameraProblem(e){
+  const m={
+    NotAllowedError:["Accès à la caméra refusé","Touchez l'icône à gauche de l'adresse, puis Autorisations > Caméra > Autoriser. Vérifiez aussi Paramètres Android > Applications > Chrome > Autorisations > Appareil photo. Rechargez ensuite la page."],
+    NotFoundError:["Aucune caméra détectée","Ce navigateur ne trouve pas de caméra."],
+    NotReadableError:["Caméra occupée ou bloquée","Fermez les autres applications qui utilisent la caméra (appareil photo, appel vidéo), puis réessayez."],
+    SecurityError:["Caméra bloquée par la sécurité","Ouvrez l'application directement dans Chrome, avec une adresse https://."]
+  };
+  return m[e?.name]||["Caméra indisponible","Erreur technique : "+(e?.name||"inconnue")+"."];
+}
+function showCamError([title,text]){
+  const box=$("#camerr");if(!box)return;
+  box.innerHTML=`<div class="warn" role="alert"><b>${esc(title)}</b><br>${esc(text)}<br>Vous pouvez toujours importer une photo ou saisir le code.</div>`;
+}
+async function permissionState(){try{return (await navigator.permissions.query({name:"camera"})).state}catch(e){return "inconnue"}}
+async function openStream(){
+  try{return await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false})}
+  catch(e){if(e.name!=="OverconstrainedError")throw e;return navigator.mediaDevices.getUserMedia({video:true,audio:false})}
+}
+async function startCam(){
+  stopCam();const run=camRun,msg=$("#msg"),video=$("#video"),cat=$("#cat"),btn=$("#start");
+  $("#camerr").innerHTML="";
+  if(!window.isSecureContext){showCamError(["Adresse non sécurisée","La caméra ne fonctionne qu'avec une adresse https://. Un fichier ouvert depuis le téléphone ne suffit pas."]);return}
+  if(!navigator.mediaDevices?.getUserMedia){showCamError(["Navigateur incompatible","Ouvrez le lien dans Google Chrome, et non dans le navigateur intégré à WhatsApp, Facebook ou une autre application."]);return}
+  btn.disabled=true;msg.textContent="Demande d'accès à la caméra… Touchez « Autoriser ».";
+  let s;
+  try{s=await openStream()}
+  catch(e){if(run===camRun){btn.disabled=false;msg.textContent="";showCamError(cameraProblem(e))}return}
+  if(run!==camRun){s.getTracks().forEach(t=>t.stop());return}
+  stream=s;video.srcObject=s;$("#viewer").classList.add("on");
+  try{await video.play()}catch(e){if(run===camRun){stopCam();showCamError(cameraProblem(e))}return}
+  if(run!==camRun)return; /* la page a pu changer pendant le démarrage */
+  btn.classList.add("hidden");$("#stop").classList.remove("hidden");
+  const track=s.getVideoTracks()[0];
+  track.onended=()=>{if(run===camRun){stopCam();showCamError(["Caméra interrompue","Touchez « Arrêter », puis rouvrez la caméra."])}};
+  if(track.getCapabilities?.().torch){const t=$("#torch");let on=false;t.classList.remove("hidden");t.onclick=async()=>{try{await track.applyConstraints({advanced:[{torch:!on}]});on=!on}catch(e){msg.textContent="Lampe indisponible."}}}
+
+  const engines=[];let triedLib=false;
+  const say=()=>{lastEngine=engines.map(e=>e.nom).join(" + ")||"aucun";if(run===camRun)msg.textContent="Recherche d'un code… Moteur : "+lastEngine+(engines.some(e=>e.qr)?"":". QR codes non lisibles pour le moment.")};
+  const addLib=async()=>{if(triedLib)return;triedLib=true;const l=await libEngine();if(l&&run===camRun){engines.unshift(l);say()}};
+  const nat=await nativeEngine();if(run!==camRun)return;
+  engines.push(nat||builtinEngine);say();
+  if(!nat||!nat.qr)addLib();
+  const canvas=document.createElement("canvas"),since=Date.now();let previous=null,errors=0;
+  const loop=async()=>{
+    if(run!==camRun)return;
+    if(video.videoWidth){
+      toCanvas(video,video.videoWidth,video.videoHeight,false,canvas);
+      for(const engine of [...engines]){
+        let value=null;
+        try{value=await engine.read(canvas);errors=0}
+        catch(e){if(++errors>10){engines.splice(engines.indexOf(engine),1);if(!engines.includes(builtinEngine))engines.push(builtinEngine);errors=0;addLib();say()}}
+        if(run!==camRun)return;
+        /* le lecteur intégré doit lire deux fois de suite le même code */
+        if(value&&engine===builtinEngine){const confirmed=value===previous;previous=value;if(!confirmed)value=null}
+        if(value){const c=cat.value;stopCam();navigator.vibrate?.(80);handle(value,c);return}
+      }
+    }
+    /* rien après 6 secondes : on ajoute les moteurs de secours */
+    if(Date.now()-since>6000){if(!engines.includes(builtinEngine)){engines.push(builtinEngine);say()}addLib()}
+    setTimeout(loop,200);
+  };loop();
+}
+async function readPhoto(e){
+  const file=e.target.files[0];if(!file)return;
+  e.target.value="";
+  stopCam();$("#viewer").classList.remove("on");$("#start").classList.remove("hidden");$("#start").disabled=false;$("#stop").classList.add("hidden");$("#torch").classList.add("hidden");
+  const run=camRun,msg=$("#msg"),cat=$("#cat").value;$("#camerr").innerHTML="";msg.textContent="Lecture de la photo…";
+  try{
+    const bmp=await createImageBitmap(file),canvases=[toCanvas(bmp,bmp.width,bmp.height,false),toCanvas(bmp,bmp.width,bmp.height,true)];
+    for(const get of [nativeEngine,()=>builtinEngine,libEngine]){
+      const engine=await get();if(run!==camRun)return;if(!engine)continue;
+      for(const c of canvases){let v=null;try{v=await engine.read(c)}catch(x){}if(run!==camRun)return;if(v){lastEngine=engine.nom;handle(v,cat);return}}
+    }
+    msg.textContent="Aucun code lu sur cette photo. Reprenez-la de près, nette, sans reflet, avec le code bien droit. Un QR code exige le lecteur du navigateur ou la bibliothèque de secours (Internet).";
+  }catch(x){if(run===camRun)msg.textContent="Impossible de lire cette image."}
+}
+async function diagnose(){
+  const box=$("#diag");box.innerHTML='<p class="mut">Analyse…</p>';
+  const nat=await nativeEngine(),lib=await libEngine(),perm=await permissionState();
+  const yes=b=>b?"Oui":"Non";
+  const labels={granted:"Accordée",denied:"Refusée",prompt:"Sera demandée"};
+  if(!box.isConnected)return;
+  box.innerHTML=`<dl><dt>Adresse sécurisée (https)</dt><dd>${yes(window.isSecureContext)}</dd><dt>Accès caméra possible dans ce navigateur</dt><dd>${yes(!!navigator.mediaDevices?.getUserMedia)}</dd><dt>Autorisation caméra</dt><dd>${esc(labels[perm]||perm)}</dd><dt>Lecteur du navigateur</dt><dd>${nat?"Disponible"+(nat.qr?" (codes-barres et QR)":" (sans QR)"):"Indisponible"}</dd><dt>Bibliothèque de secours</dt><dd>${lib?"Chargée":"Non chargée (Internet ou téléchargement bloqué)"}</dd><dt>Dernier moteur utilisé</dt><dd>${esc(lastEngine)}</dd></dl><p class="mut">Envoyez une capture de ce résultat si le scan échoue.</p>`;
+}
+function vScan(){
+  app.innerHTML=`<h1>Scanner un produit</h1><p class="lead">Codes-barres et QR codes</p>
+  <div class="card"><div id="viewer"><video id="video" playsinline muted autoplay></video><div class="frame"></div><div class="idle">${icon("scan")}<span>Cadrez le code, bien à plat et éclairé</span></div></div>
+  <div class="row"><button class="p" id="start">${icon("camera")}Ouvrir la caméra</button><button id="stop" class="hidden">Arrêter</button><button id="torch" class="hidden">Lampe</button></div>
+  <p id="msg" class="mut" role="status"></p><div id="camerr"></div>
+  <label>Catégorie (facultatif)<select id="cat">${catOptions("","Détection par la base de données")}</select></label></div>
+  <div class="card"><h2>Importer une photo</h2><label class="file">${icon("image")}Choisir ou prendre une photo<input type="file" id="photo" accept="image/*"></label></div>
+  <div class="card"><h2>Saisir le code</h2><form id="manual"><input id="code" inputmode="numeric" autocomplete="off" placeholder="Chiffres sous le code-barres" aria-label="Code-barres"><button class="p">Consulter</button></form></div>
+  <div id="qr"></div>
+  <details class="card"><summary>Un problème ? Tester mon scanner</summary><button id="diagbtn">Lancer le diagnostic</button><div id="diag"></div></details>`;
+  $("#start").onclick=startCam;
+  $("#stop").onclick=()=>go("scan");
+  $("#photo").onchange=readPhoto;
+  $("#diagbtn").onclick=diagnose;
+  $("#manual").onsubmit=e=>{e.preventDefault();handle($("#code").value,$("#cat").value,true)};
+  permissionState().then(p=>{if(p==="denied"&&view==="scan")showCamError(cameraProblem({name:"NotAllowedError"}))});
+}
+function handle(raw,cat){
+  const r=readCode(raw);
+  if(r.code){openProduct(r.code,cat,true);return}
+  if(view!=="scan")go("scan");
+  const link=/^https?:\/\//i.test(r.text)?r.text:"";
+  $("#qr").innerHTML=r.text?`<div class="card"><h2>Contenu lu (pas un code produit reconnu)</h2><p>${esc(r.text)}</p>${link?`<div class="warn">Lien inconnu : vérifiez l'adresse avant de l'ouvrir.</div><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Ouvrir ce lien</a>`:""}</div>`:`<div class="warn">Saisissez un code.</div>`;
+}
+
+/* ---------- Fiche produit ---------- */
+async function openProduct(code,cat,fromScan){
+  stopCam();view="product";const mine=++token;
+  current={code,loading:true};render();scrollTo(0,0);
+  const [res,rc]=await Promise.all([lookup(code,cat),recalls(code)]);
+  if(mine!==token)return;
+  let online=res.product, cached=false;
+  if(!online&&res.errors.length&&saved[code]?.online){online=saved[code].online;cached=true}
+  const previous=saved[code];
+  const category=cat||previous?.category||locals[code]?.category||online?.category||"Autres";
+  if(online||locals[code]){
+    saved[code]={online:online||previous?.online||null,category};save("saved",saved);
+    history_=[{code,date:Date.now()},...history_.filter(h=>h.code!==code)].slice(0,100);save("history",history_);
+    prune();
+  }
+  if(fromScan&&(online&&!cached||!res.errors.length))logScan(code,category,!!online);
+  current={code,online,cached,errors:res.errors,recalls:rc,category};render();
+}
+function prune(){
+  const keep=new Set([...history_.map(h=>h.code),...favs]);
+  for(const k of Object.keys(saved))if(!keep.has(k))delete saved[k];
+  save("saved",saved);
+}
+const info=c=>locals[c]||saved[c]?.online||{};
+function details(p){
+  const rows=[["Nom",p.name],["Marque",p.brand],["Fabricant",p.maker],["Origine déclarée (produit ou ingrédients)",p.origin],["Lieu de fabrication",p.made],["Pays de vente (ce n'est pas l'origine)",p.sold],["Quantité",p.quantity],["Ingrédients / composition"+(p.ingredients&&p.ingredientsFr===false?" (langue d'origine possible)":""),p.ingredients],["Allergènes déclarés",p.allergens],["Traces éventuelles",p.traces],["Additifs répertoriés",p.additives]];
+  return `<dl>${rows.map(([l,v])=>`<dt>${l}</dt><dd>${val(v)}</dd>`).join("")}</dl>
+  ${p.allergens?"":'<div class="warn">Aucun allergène renseigné ne veut <b>pas</b> dire « sans allergène ». Lisez l\'emballage.</div>'}
+  <h2 style="margin-top:14px">Nutrition (pour 100 g ou 100 ml)</h2>
+  ${p.nutrition?.length?`<table>${p.nutrition.map(([l,v])=>`<tr><th>${esc(l)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`:p.nutritionText?`<p>${esc(p.nutritionText)}</p>`:'<p class="mut">Non renseigné</p>'}`;
+}
+function recallBlock(rc,code){
+  const official='<a href="https://rappel.conso.gouv.fr/" target="_blank" rel="noopener noreferrer">Vérifier sur le site officiel RappelConso</a>';
+  let h;
+  if(!rc?.ok)h='<div class="warn">Vérification des rappels <b>impossible</b> pour le moment.</div>';
+  else if(!rc.list.length)h='<div class="info">Aucune fiche trouvée pour ce code dans le jeu de données interrogé. Cela ne garantit <b>pas</b> que le produit est sûr.</div>';
+  else h=rc.list.map(x=>{const u=httpsUrl(x.lien_vers_la_fiche_rappel);return `<div class="bad"><b>Fiche de rappel : ${esc(x.libelle||"produit")}</b><br>Marque : ${val(x.marque_produit)}<br>Publication : ${val(x.date_publication)}<br>Motif : ${val(x.motif_rappel)}<br>Risques : ${val(x.risques_encourus)}<br><b>Comparez le lot et les dates avec votre produit.</b>${u?`<br><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Lire la fiche officielle</a>`:""}</div>`}).join("");
+  return `<div class="card"><h2>Alertes et rappels (France uniquement)</h2>${h}<p class="mut">Code recherché : ${esc(code)}. Les rappels sans code-barres et ceux des autres pays ne sont pas couverts.</p>${official}</div>`;
+}
+function vProduct(){
+  const c=current;
+  if(c.loading){app.innerHTML=`<div class="card" role="status">Recherche du code ${esc(c.code)}… (jusqu'à quelques dizaines de secondes si le réseau est lent)</div>`;return}
+  const o=c.online, l=locals[c.code], known=o||l;
+  const pic=httpsUrl(o?.image);
+  let h=`<div class="card">${pic?`<img class="hero" src="${esc(pic)}" alt="Photo du produit">`:""}${known?`<span class="badge">${esc(c.category)}</span>`:""}<h1>${esc(l?.name||o?.name||"Code "+c.code)}</h1><p class="mut">${esc(l?.brand||o?.brand||"")}<br>Code : ${esc(c.code)}</p></div>`;
+  if(!validGTIN(c.code))h+='<div class="warn">La clé de contrôle de ce code ne correspond pas au format EAN/UPC courant (erreur de saisie, code UPC-E ou code interne possible). Vérifiez les chiffres.</div>';
+  if(c.errors.length)h+=`<div class="warn">Certaines bases n'ont pas pu être consultées : ${esc(c.errors.join(" ; "))}</div>`;
+  if(!known)h+=`<div class="card"><h2>${c.errors.length?"Résultat incomplet":"Produit introuvable"}</h2><p>${c.errors.length?"Réessayez plus tard : le produit existe peut-être.":"Ce code n'est pas répertorié dans les 4 bases consultées. Aucune information n'est inventée."}</p><div class="row"><button id="retry">Réessayer</button><button class="p" id="edit">Créer une fiche locale</button></div></div>`;
+  else{
+    h+=`<div class="card"><label>Catégorie (vous pouvez la corriger)<select id="pcat">${catOptions(c.category)}</select></label><div class="row"><button class="p" id="fav">${icon("star")}${favs.includes(c.code)?"Retirer des favoris":"Ajouter aux favoris"}</button><button id="cmp">${compare.includes(c.code)?"Retirer de la comparaison":icon("compare")+"Comparer"}</button></div></div>`;
+    if(o)h+=`<div class="card"><h2>Données en ligne</h2>${c.cached?`<div class="warn">Copie enregistrée le ${esc(date(o.date))}, non actualisée.</div>`:""}<p class="mut">Source : <a href="${esc(httpsUrl(o.url))}" target="_blank" rel="noopener noreferrer">${esc(o.source)}</a> (base collaborative, peut contenir des erreurs). Consultée le ${esc(date(o.date))}. Licence ODbL ; photos sous licence CC BY-SA.</p>${details(o)}</div>`;
+    if(l)h+=`<div class="card"><h2>Fiche locale</h2><div class="warn">Saisie ou importée sur cet appareil. Non vérifiée.</div>${details(l)}</div>`;
+    h+=`<button id="edit">${l?"Modifier la fiche locale":"Ajouter une fiche locale"}</button><br><br>`;
+  }
+  h+=recallBlock(c.recalls,c.code);
+  app.innerHTML=h;
+  $("#retry")?.addEventListener("click",()=>openProduct(c.code));
+  $("#edit")?.addEventListener("click",()=>editLocal(c.code));
+  $("#pcat")?.addEventListener("change",e=>{c.category=saved[c.code].category=e.target.value;save("saved",saved)});
+  $("#fav")?.addEventListener("click",()=>{favs=favs.includes(c.code)?favs.filter(x=>x!==c.code):[c.code,...favs];save("favs",favs);render()});
+  $("#cmp")?.addEventListener("click",()=>{toggleCompare(c.code);render()});
+}
+function editLocal(code){
+  token++;const l=locals[code]||{};
+  const f=[["name","Nom"],["brand","Marque"],["maker","Fabricant"],["origin","Origine déclarée"],["made","Lieu de fabrication"],["quantity","Quantité"],["ingredients","Ingrédients / composition"],["allergens","Allergènes déclarés"],["nutritionText","Nutrition (précisez l'unité)"]];
+  app.innerHTML=`<h1>Fiche locale · ${esc(code)}</h1><div class="warn">Recopiez uniquement ce qui est écrit sur l'emballage ou un document fiable. Laissez vide si vous ne savez pas. Cette fiche reste sur ce téléphone.</div>
+  <form class="card" id="f">${f.map(([k,t])=>`<label>${t}<textarea name="${k}" rows="${["ingredients","nutritionText"].includes(k)?4:1}">${esc(l[k])}</textarea></label>`).join("")}<label>Catégorie<select name="category">${catOptions(l.category||saved[code]?.category||"Autres")}</select></label><div class="row"><button class="p">Enregistrer</button><button type="button" id="cancel">Annuler</button></div></form>`;
+  $("#cancel").onclick=()=>openProduct(code);
+  $("#f").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+    if(!d.name.trim()){alert("Le nom est obligatoire.");return}
+    locals[code]={...d,code,date:Date.now()};save("locals",locals);if(saved[code]){saved[code].category=d.category;save("saved",saved)}openProduct(code,d.category)};
+}
+
+/* ---------- Recherche ---------- */
+let lastSearch={q:"",src:"food",html:""};
+function row(code,name,sub,img,extra=""){
+  return `<div class="item">${httpsUrl(img)?`<img src="${esc(img)}" alt="">`:`<span class="thumb" aria-hidden="true">${icon("box")}</span>`}<div><b>${esc(name||"Nom non renseigné")}</b><br><span class="mut">${esc(sub)}</span></div><button data-open="${esc(code)}">Voir</button>${extra}</div>`;
+}
+function vSearch(){
+  app.innerHTML=`<h1>Recherche manuelle</h1><form class="card" id="s"><label>Nom, marque ou code-barres<input id="q" type="search" value="${esc(lastSearch.q)}"></label><label>Base en ligne<select id="src">${SOURCES.map(s=>`<option value="${s.id}" ${s.id===lastSearch.src?"selected":""}>${s.nom}</option>`).join("")}</select></label><button class="p" id="go">Rechercher</button><p class="mut">Recherche par nom : 20 résultats maximum. Évitez les envois répétés (les bases limitent les requêtes).</p></form><div id="res">${lastSearch.html}</div>`;
+  $("#s").onsubmit=async e=>{
+    e.preventDefault();const q=$("#q").value.trim(), id=$("#src").value, box=$("#res"), btn=$("#go");if(!q)return;
+    if(/^\d{6,14}$/.test(q.replace(/\s/g,""))){openProduct(q.replace(/\s/g,""));return}
+    const mine=++token, src=SOURCES.find(s=>s.id===id);btn.disabled=true;box.innerHTML='<p role="status">Recherche…</p>';
+    const low=q.toLowerCase();
+    const localHits=Object.values(locals).filter(l=>(l.name+" "+l.brand).toLowerCase().includes(low)).map(l=>row(l.code,l.name,"Fiche locale · "+l.code)).join("");
+    let online;
+    try{
+      const {status,data}=await getJSON(src.base+"/cgi/search.pl?search_terms="+encodeURIComponent(q)+"&search_simple=1&action=process&json=1&page_size=20");
+      if(status!==200||!Array.isArray(data?.products))throw 0;
+      online=data.products.filter(p=>/^\d+$/.test(p.code)).map(p=>row(p.code,p.product_name_fr||p.product_name,(p.brands||"Marque non renseignée")+" · "+p.code,p.image_front_small_url)).join("")||'<p>Aucun résultat en ligne.</p>';
+    }catch(err){online='<div class="warn">La recherche en ligne a échoué (connexion, limite de requêtes ou service indisponible). La recherche par code-barres reste à essayer.</div>'}
+    if(mine!==token)return;
+    btn.disabled=false;lastSearch={q,src:id,html:`<div class="card">${localHits}${online}</div>`};box.innerHTML=lastSearch.html;
+  };
+}
+
+/* ---------- Historique et favoris ---------- */
+let filter="";
+function vList(items,title,empty,isHistory){
+  const shown=items.filter(i=>!filter||(saved[i.code]?.category||locals[i.code]?.category)===filter);
+  app.innerHTML=`<h1>${title}</h1><select id="filter" aria-label="Filtrer par catégorie">${catOptions(filter,"Toutes les catégories")}</select><div class="card">${shown.map(i=>{const p=info(i.code);return row(i.code,p.name,(saved[i.code]?.category||p.category||"Autres")+(i.date?" · "+date(i.date):" · "+i.code),p.image)}).join("")||`<p class="mut">${filter?"Aucun produit dans cette catégorie.":empty}</p>`}</div>${items.length>1?'<button data-go="compare">Comparer des produits</button> ':""}${isHistory&&items.length?'<button class="d" id="clear">Effacer l\'historique</button>':""}`;
+  $("#filter").onchange=e=>{filter=e.target.value;render()};
+  $("#clear")?.addEventListener("click",()=>{if(confirm("Effacer tout l'historique ?")){history_=[];save("history",history_);prune();compare=compare.filter(c=>saved[c]);render()}});
+}
+
+/* ---------- Comparaison ---------- */
+function toggleCompare(code){
+  if(compare.includes(code))compare=compare.filter(c=>c!==code);
+  else if(compare.length>=3)alert("3 produits maximum. Retirez-en un.");
+  else compare.push(code);
+}
+function vCompare(){
+  const codes=[...new Set([...history_.map(h=>h.code),...favs])];
+  let h=`<h1>Comparer (2 ou 3 produits)</h1><div class="card">${codes.map(c=>`<div class="item"><div>${esc(info(c).name||c)}</div><button data-cmp="${esc(c)}" class="${compare.includes(c)?"p":""}">${compare.includes(c)?"✓ Choisi":"Choisir"}</button></div>`).join("")||'<p class="mut">Consultez d\'abord des produits.</p>'}</div>`;
+  if(compare.length>=2){
+    const ps=compare.map(c=>({...info(c),code:c}));
+    const labels=[...new Set(ps.flatMap(p=>(p.nutrition||[]).map(n=>n[0])))];
+    const line=(l,fn)=>`<tr><th>${esc(l)}</th>${ps.map(p=>`<td>${val(fn(p))}</td>`).join("")}</tr>`;
+    h+=`<div class="card"><p class="mut">Glissez le tableau horizontalement. Aucune note ni « meilleur produit » n'est calculé. Source : fiche locale si elle existe, sinon base en ligne.</p><div class="table"><table class="${ps.length>2?"wide":""}">${line("Nom",p=>p.name)}${line("Source",p=>locals[p.code]?"Fiche locale (non vérifiée)":p.source)}${line("Marque",p=>p.brand)}${line("Fabricant",p=>p.maker)}${line("Origine",p=>p.origin)}${line("Quantité",p=>p.quantity)}${line("Ingrédients",p=>p.ingredients)}${line("Allergènes",p=>p.allergens)}${labels.map(l=>line(l+" /100",p=>(p.nutrition||[]).find(n=>n[0]===l)?.[1])).join("")}${ps.some(p=>p.nutritionText)?line("Nutrition saisie",p=>p.nutritionText):""}</table></div></div>`;
+  }
+  app.innerHTML=h;
+}
+
+/* ---------- Outils de cet appareil (ancien espace local) ---------- */
+async function hash(pin,salt){
+  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(salt),iterations:100000,hash:"SHA-256"},key,256);
+  return Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,"0")).join("");
+}
+function vLocal(){
+  const pin=load("pin",null);
+  const notice='<div class="warn"><b>Verrou local, pas une vraie sécurité.</b> Une personne qui a accès à ce téléphone et des connaissances techniques peut le contourner. N\'y mettez aucune donnée confidentielle. Un vrai espace privé exigera un serveur avec authentification.</div>';
+  if(!ceoOpen){
+    app.innerHTML=`<h1>Outils de cet appareil</h1>${notice}<form class="card" id="lock"><label>${pin?"Code PIN":"Créez un code PIN (6 chiffres minimum)"}<input id="pin" type="password" inputmode="numeric" autocomplete="off"></label><button class="p">${pin?"Ouvrir":"Créer le code"}</button></form>`;
+    $("#lock").onsubmit=async e=>{e.preventDefault();const v=$("#pin").value, mine=token;
+      if(!crypto.subtle){alert("Cette fonction exige une adresse https://");return}
+      if(!pin){if(!/^\d{6,}$/.test(v)){alert("6 chiffres minimum.");return}const salt=String(crypto.getRandomValues(new Uint32Array(2)));save("pin",{salt,hash:await hash(v,salt)})}
+      else if(await hash(v,pin.salt)!==pin.hash){alert("Code incorrect.");return}
+      if(mine!==token)return;ceoOpen=true;render()};
+    return;
+  }
+  const counts=CATS.map(c=>[c,Object.values(saved).filter(s=>s.category===c).length]).filter(x=>x[1]);
+  app.innerHTML=`<h1>Mes données locales</h1>${notice}
+  <div class="card"><h2>Activité sur CE téléphone</h2><p>Historique : <b>${history_.length}</b> · Favoris : <b>${favs.length}</b> · Fiches locales : <b>${Object.keys(locals).length}</b></p><p class="mut">${counts.map(([c,n])=>esc(c)+" : "+n).join(" · ")||"Aucun produit enregistré."}</p><p class="mut">Ces chiffres concernent uniquement ce téléphone.</p></div>
+  <div class="card"><h2>Fiches locales</h2>${Object.values(locals).map(l=>row(l.code,l.name,l.code,"",`<button class="d" data-del="${esc(l.code)}" aria-label="Supprimer">✕</button>`)).join("")||'<p class="mut">Aucune fiche.</p>'}</div>
+  <div class="card"><h2>Sauvegarde des fiches</h2><button id="export">Exporter (fichier JSON)</button><label>Importer une sauvegarde<input type="file" id="import" accept=".json,application/json"></label></div>
+  <div class="card"><button class="d" id="wipe">Effacer toutes les données de l'application</button></div>`;
+  $("#export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"PRODUCT-SCAN",locals},null,2)],{type:"application/json"}));a.download="product-scan-fiches.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+  $("#import").onchange=async e=>{
+    try{const d=JSON.parse(await e.target.files[0].text());if(d.app!=="PRODUCT-SCAN"||typeof d.locals!=="object"||!d.locals)throw 0;
+      const clean={};
+      for(const [code,x] of Object.entries(d.locals)){if(!/^\d{6,14}$/.test(code)||!x||typeof x.name!=="string")continue;
+        const o={code,date:Number(x.date)||Date.now(),category:CATS.includes(x.category)?x.category:"Autres"};
+        for(const k of ["name","brand","maker","origin","made","quantity","ingredients","allergens","nutritionText"])o[k]=typeof x[k]==="string"?x[k]:"";
+        clean[code]=o}
+      const n=Object.keys(clean).length;
+      if(confirm(`Importer ${n} fiche(s) ? Les fiches ayant le même code seront remplacées.`)){Object.assign(locals,clean);save("locals",locals);render()}
+    }catch(err){alert("Fichier de sauvegarde invalide.")}
+  };
+  $("#wipe").onclick=()=>{if(confirm("Effacer définitivement historique, favoris, fiches et code PIN ?")){try{Object.keys(localStorage).filter(k=>k.startsWith("ps_")).forEach(k=>localStorage.removeItem(k))}catch(e){}for(const k in memory)delete memory[k];history_=[];favs=[];locals={};saved={};compare=[];current=null;session=null;lastSearch={q:"",src:"food",html:""};go("scan")}};
+}
+
+/* ---------- Serveur (Supabase) ---------- */
+const CFG=window.PS_CONFIG||{};
+const SB_URL=String(CFG.supabaseUrl||"").trim().replace(/\/+$/,""), SB_KEY=String(CFG.supabaseKey||"").trim();
+function configProblem(){
+  if(!SB_URL||!SB_KEY)return "L'adresse du projet et la clé publiable ne sont pas renseignées dans config.js.";
+  if(!/^https:\/\/[^\s\/]+$/.test(SB_URL))return "L'adresse du projet doit ressembler à https://xxxx.supabase.co";
+  let role="";try{role=JSON.parse(atob(SB_KEY.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).role}catch(e){}
+  if(SB_KEY.startsWith("sb_secret_")||role==="service_role")return "DANGER : config.js contient une clé secrète. Retirez-la et remplacez-la immédiatement dans Supabase, car elle doit être considérée comme divulguée.";
+  return "";
+}
+let session=null, section="stats"; /* la session reste en mémoire : recharger la page déconnecte */
+async function sb(path,{method="GET",body,prefer}={}){
+  const headers={apikey:SB_KEY};
+  if(session)headers.Authorization="Bearer "+session.jwt;
+  if(body)headers["Content-Type"]="application/json";
+  if(prefer)headers.Prefer=prefer;
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
+  let r,data=null;
+  try{r=await fetch(SB_URL+path,{method,headers,body:body?JSON.stringify(body):undefined,signal:ctl.signal});const t=await r.text();try{data=t?JSON.parse(t):null}catch(e){}}
+  catch(e){throw new Error("Serveur injoignable. Vérifiez Internet et l'adresse dans config.js.")}
+  finally{clearTimeout(timer)}
+  if(r.status===401&&session){session=null;if(view==="ceo")render();throw new Error("Session expirée : reconnectez-vous.")}
+  if(!r.ok){
+    if(["PGRST202","PGRST205","42P01","42883"].includes(data?.code))throw new Error("Base non configurée : exécutez supabase-setup.sql dans Supabase.");
+    if(data?.code==="42501"||r.status===403)throw new Error("Accès refusé par le serveur pour ce rôle.");
+    const e=new Error(data?.msg||data?.message||data?.error_description||("Erreur serveur "+r.status));e.status=r.status;throw e;
+  }
+  return data;
+}
+async function login(email,password){
+  session=null;
+  const a=await sb("/auth/v1/token?grant_type=password",{method:"POST",body:{email,password}});
+  session={jwt:a.access_token,email:a.user?.email||email,id:a.user?.id,role:null};
+  try{
+    const role=await sb("/rest/v1/rpc/ps_role",{method:"POST",body:{}});
+    if(!role){await logout();throw new Error("Ce compte n'a aucun rôle PRODUCT-SCAN. Accès refusé.")}
+    session.role=role;
+  }catch(e){session=null;throw e}
+}
+async function logout(){try{if(session)await sb("/auth/v1/logout?scope=local",{method:"POST"})}catch(e){}session=null}
+function logScan(code,category,found){
+  if(configProblem()||!load("share",false))return;
+  sb("/rest/v1/rpc/ps_log_scan",{method:"POST",body:{p_code:code,p_category:category,p_found:found}}).catch(()=>{});
+}
+
+/* ---------- Espace CEO ---------- */
+let ceoMode="server";
+const ROLE_NAMES={owner:"Propriétaire",manager:"Gestionnaire",finance:"Finances",viewer:"Lecteur"};
+const SECTIONS=[["stats","Vue d'ensemble",["owner","manager","viewer"]],["products","Produits",["owner","manager","viewer"]],["finances","Finances",["owner","finance"]],["alerts","Alertes",["owner","manager","viewer"]],["reports","Rapports",["owner","manager","viewer"]],["team","Utilisateurs",["owner"]]];
+const segment=()=>`<div class="seg"><button data-mode="server" aria-pressed="${ceoMode==="server"}">${icon("shield")}Espace sécurisé</button><button data-mode="local" aria-pressed="${ceoMode==="local"}">${icon("phone")}Cet appareil</button></div>`;
+function vCeo(){
+  if(ceoMode==="local"){vLocal();app.insertAdjacentHTML("afterbegin",segment());return}
+  const problem=configProblem();
+  if(problem){
+    app.innerHTML=`${segment()}<h1>PRODUCT-SCAN CEO</h1><div class="warn" role="alert"><b>Serveur non configuré.</b> ${esc(problem)}</div>
+    <div class="card"><h2>Ce qui manque</h2><ol><li>Créer un projet sur supabase.com.</li><li>Exécuter le fichier <b>supabase-setup.sql</b> dans SQL Editor.</li><li>Désactiver les inscriptions publiques, puis créer votre compte.</li><li>Vous attribuer le rôle propriétaire (fin du fichier SQL).</li><li>Renseigner <b>config.js</b> et le mettre en ligne.</li></ol><p class="mut">Tant que ce n'est pas fait, aucune connexion, statistique ou donnée financière n'est disponible ici.</p></div>`;
+    return;
+  }
+  if(!session){
+    app.innerHTML=`${segment()}<h1>Connexion sécurisée</h1><p class="lead">Réservée aux comptes autorisés. Les droits sont vérifiés par le serveur.</p><form class="card" id="login"><label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label><button class="p">${icon("lock")}Se connecter</button><div id="loginmsg" role="alert"></div></form>`;
+    $("#login").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),btn=e.target.querySelector("button"),box=$("#loginmsg");btn.disabled=true;box.textContent="Connexion…";
+      try{await login(f.get("email"),f.get("password"));section=session.role==="finance"?"finances":"stats";if(view==="ceo")render()}
+      catch(err){if(box.isConnected){btn.disabled=false;box.innerHTML=`<div class="bad">${esc(err.status===400?"E-mail ou mot de passe incorrect, ou compte non confirmé.":err.message)}</div>`}}};
+    return;
+  }
+  const allowed=SECTIONS.filter(s=>s[2].includes(session.role));
+  if(!allowed.some(s=>s[0]===section))section=allowed[0]?.[0];
+  app.innerHTML=`${segment()}<div class="hello"><div><h1>Tableau de bord CEO</h1><p class="mut">${esc(session.email)} · ${esc(ROLE_NAMES[session.role]||session.role)}</p></div><button id="logout">Déconnexion</button></div><div class="chips" role="tablist">${allowed.map(s=>`<button data-section="${s[0]}" aria-pressed="${section===s[0]}">${s[1]}</button>`).join("")}</div><div id="panel"><div class="card" role="status">Chargement…</div></div>`;
+  $("#logout").onclick=async()=>{await logout();if(view==="ceo")render()};
+  loadSection();
+}
+async function loadSection(){
+  const panel=$("#panel"),name=section;
+  try{const draw=await ({stats:pStats,products:pProducts,finances:pFinances,alerts:pAlerts,reports:pReports,team:pTeam})[name]();if(panel.isConnected&&section===name)draw(panel)}
+  catch(e){if(panel.isConnected)panel.innerHTML=`<div class="bad" role="alert">${esc(e.message)}</div><button data-section="${name}">Réessayer</button>`}
+}
+const kpi=(label,v)=>`<div class="kpi"><b>${esc(v)}</b><span>${esc(label)}</span></div>`;
+const field=(name,label,extra="")=>`<label>${label}<input name="${name}" ${extra}></label>`;
+const choose=(name,label,options)=>`<label>${label}<select name="${name}">${options.map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select></label>`;
+const entry=(title,sub,actions="")=>`<div class="item"><div><b>${esc(title)}</b><br><span class="mut">${esc(sub)}</span></div>${actions}</div>`;
+const delBtn=(table,column,id)=>`<button class="d icon" data-table="${table}" data-col="${column}" data-id="${esc(id)}" aria-label="Supprimer">${icon("trash")}</button>`;
+function onSubmit(selector,fn){
+  const form=$(selector);if(!form)return;
+  form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector("button");b.disabled=true;
+    try{await fn(Object.fromEntries(new FormData(form)));loadSection()}catch(err){b.disabled=false;alert(err.message)}};
+}
+const insert=(table,body)=>sb("/rest/v1/"+table,{method:"POST",body,prefer:"return=minimal"});
+const canManage=()=>["owner","manager"].includes(session.role);
+async function pStats(){
+  const [s,scans]=await Promise.all([sb("/rest/v1/rpc/ps_stats",{method:"POST",body:{}}),sb("/rest/v1/ps_scans?select=code,category,found,created_at&order=created_at.desc&limit=20")]);
+  const max=Math.max(1,...Object.values(s.categories));
+  return el=>{el.innerHTML=`<div class="kpis">${kpi("Scans reçus",s.scans_total)}${kpi("Sur 30 jours",s.scans_30j)}${kpi("Produits trouvés",s.scans_trouves)}${kpi("Codes distincts",s.codes_distincts)}${kpi("Produits au catalogue",s.produits_catalogue)}${kpi("Alertes ouvertes",s.alertes_ouvertes)}</div>
+  <p class="mut">Scans = envois reçus des utilisateurs ayant accepté le partage anonyme. Ils ne représentent pas toute l'activité et ne sont pas vérifiés (des envois artificiels sont possibles). Le nombre de visiteurs n'est pas mesuré.</p>
+  <div class="card"><h2>Par catégorie</h2>${Object.entries(s.categories).map(([c,n])=>`<div class="bar"><span>${esc(c)}</span><i style="width:${Math.round(n/max*100)}%"></i><b>${esc(n)}</b></div>`).join("")||'<p class="mut">Aucun scan reçu.</p>'}</div>
+  <div class="card"><h2>20 derniers scans reçus</h2>${scans.map(x=>entry(x.code,x.category+" · "+(x.found?"trouvé":"non trouvé")+" · "+date(x.created_at))).join("")||'<p class="mut">Aucun scan reçu.</p>'}</div>`};
+}
+async function pProducts(){
+  const rows=await sb("/rest/v1/ps_products?select=*&order=created_at.desc&limit=100");
+  return el=>{el.innerHTML=(canManage()?`<form class="card" id="add"><h2>Ajouter au catalogue interne</h2>${field("code","Code-barres",'required inputmode="numeric" pattern="[0-9]{6,14}"')}${field("name","Nom",'required maxlength="200"')}${field("brand","Marque",'maxlength="200"')}<button class="p">Ajouter</button></form>`:"")+`<div class="card"><h2>Catalogue interne (100 derniers)</h2><p class="mut">Visible par l'équipe uniquement ; il ne modifie pas les fiches publiques.</p>${rows.map(r=>entry(r.name,r.code+(r.brand?" · "+r.brand:""),canManage()?delBtn("ps_products","code",r.code):"")).join("")||'<p class="mut">Aucun produit enregistré.</p>'}</div>`;
+  onSubmit("#add",d=>insert("ps_products",d))};
+}
+async function pFinances(){
+  const rows=[];for(;;){const page=await sb("/rest/v1/ps_finances?select=*&order=entry_date.desc,id.desc&limit=1000&offset="+rows.length);rows.push(...page);if(!page.length||rows.length>=20000)break}
+  const totals={};for(const r of rows){const t=totals[r.currency]??={revenu:0,depense:0};t[r.kind]+=Math.round(Number(r.amount)*100)}
+  const money=(n,c)=>(n/100).toLocaleString("fr-FR",{minimumFractionDigits:2})+" "+c;
+  return el=>{el.innerHTML=Object.entries(totals).map(([c,t])=>`<div class="kpis">${kpi("Revenus",money(t.revenu,c))}${kpi("Dépenses",money(t.depense,c))}${kpi("Solde",money(t.revenu-t.depense,c))}</div>`).join("")+(rows.length>=20000?'<div class="warn">Totaux partiels : limite de 20 000 écritures atteinte.</div>':"")+`<p class="mut">Montants saisis manuellement, sans lien avec une banque ou un service de paiement. Les devises ne sont pas additionnées entre elles.</p>
+  <form class="card" id="add"><h2>Nouvelle écriture</h2>${choose("kind","Type",[["revenu","Revenu"],["depense","Dépense"]])}${field("amount","Montant",'required type="number" min="0.01" step="0.01"')}${field("currency","Devise (XAF, EUR, USD…)",'required value="XAF" maxlength="3" pattern="[A-Za-z]{3}"')}${field("label","Libellé",'required maxlength="200"')}${field("entry_date","Date",'required type="date"')}<button class="p">Enregistrer</button></form>
+  <div class="card"><h2>Écritures (100 dernières)</h2>${rows.slice(0,100).map(r=>entry((r.kind==="revenu"?"+ ":"− ")+money(Math.round(r.amount*100),r.currency),r.label+" · "+r.entry_date,delBtn("ps_finances","id",r.id))).join("")||'<p class="mut">Aucune écriture.</p>'}</div>`;
+  onSubmit("#add",d=>insert("ps_finances",{...d,currency:d.currency.toUpperCase()}))};
+}
+async function pAlerts(){
+  const rows=await sb("/rest/v1/ps_alerts?select=*&order=created_at.desc&limit=100");
+  return el=>{el.innerHTML=(canManage()?`<form class="card" id="add"><h2>Nouvelle alerte interne</h2>${field("title","Titre",'required maxlength="200"')}${field("detail","Détail",'maxlength="4000"')}${choose("severity","Niveau",[["info","Information"],["importante","Importante"],["critique","Critique"]])}<button class="p">Créer</button></form>`:"")+`<div class="card"><h2>Alertes (100 dernières)</h2><p class="mut">Internes à l'équipe : elles ne sont pas envoyées aux utilisateurs.</p>${rows.map(r=>entry(r.title,[r.severity,r.status,r.detail,date(r.created_at)].filter(Boolean).join(" · "),(canManage()?`<button data-alert="${esc(r.id)}" data-status="${r.status==="ouverte"?"traitée":"ouverte"}">${r.status==="ouverte"?"Traiter":"Rouvrir"}</button>`:"")+(session.role==="owner"?delBtn("ps_alerts","id",r.id):""))).join("")||'<p class="mut">Aucune alerte.</p>'}</div>`;
+  onSubmit("#add",d=>insert("ps_alerts",d))};
+}
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+let shownReports=[];
+async function pReports(){
+  const rows=await sb("/rest/v1/ps_reports?select=*&order=created_at.desc&limit=50");shownReports=rows;
+  return el=>{el.innerHTML=(canManage()?`<form class="card" id="add"><h2>Nouveau rapport</h2>${field("title","Titre",'required maxlength="200"')}<label>Contenu<textarea name="content" rows="6" required maxlength="10000"></textarea></label><button class="p">Enregistrer</button><button type="button" id="fill">Préremplir avec les statistiques</button></form>`:"")+`<div class="card"><h2>Rapports (50 derniers)</h2>${rows.map(r=>entry(r.title,date(r.created_at),`<button data-report="${esc(r.id)}">Télécharger</button>`+(session.role==="owner"?delBtn("ps_reports","id",r.id):""))).join("")||'<p class="mut">Aucun rapport.</p>'}</div>`;
+  onSubmit("#add",d=>insert("ps_reports",d));
+  $("#fill")?.addEventListener("click",async()=>{try{const s=await sb("/rest/v1/rpc/ps_stats",{method:"POST",body:{}});const f=$("#add");if(!f)return;f.elements.title.value||(f.elements.title.value="Statistiques du "+new Date().toLocaleDateString("fr-FR"));f.elements.content.value=`Généré le ${date(Date.now())}\nScans reçus (partage volontaire, non vérifiés) : ${s.scans_total}\nSur 30 jours : ${s.scans_30j}\nProduits trouvés : ${s.scans_trouves}\nCodes distincts : ${s.codes_distincts}\nProduits au catalogue : ${s.produits_catalogue}\nAlertes ouvertes : ${s.alertes_ouvertes}`}catch(e){alert(e.message)}})};
+}
+async function pTeam(){
+  const rows=await sb("/rest/v1/ps_members?select=email,role&order=created_at.asc");
+  return el=>{el.innerHTML=`<div class="kpis">${kpi("Comptes avec un rôle",rows.length)}</div><div class="card"><h2>Utilisateurs de l'espace CEO</h2><p class="mut">Les visiteurs de l'application n'ont pas de compte et ne sont pas comptés.</p>${rows.map(r=>entry(r.email,ROLE_NAMES[r.role]||r.role)).join("")}</div>
+  <form class="card" id="add"><h2>Attribuer ou retirer un rôle</h2><p class="mut">Le compte doit d'abord être créé dans Supabase (Authentication &gt; Users).</p>${field("p_email","E-mail du compte",'required type="email"')}${choose("p_role","Rôle",[["viewer","Lecteur : consultation hors finances"],["manager","Gestionnaire : produits, alertes, rapports"],["finance","Finances : revenus et dépenses"],["aucun","Retirer l'accès"]])}<button class="p">Appliquer</button></form>`;
+  onSubmit("#add",d=>sb("/rest/v1/rpc/ps_set_member",{method:"POST",body:d}))};
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b||view!=="ceo")return;const d=b.dataset;
+  if(d.mode){ceoMode=d.mode;ceoOpen=false;render()}
+  else if(d.section){section=d.section;render()}
+  else if(d.report){const r=shownReports.find(x=>String(x.id)===d.report);if(r)download("rapport-"+r.id+".txt",r.title+"\n\n"+r.content,"text/plain")}
+  else if((d.table&&confirm("Supprimer définitivement cet élément du serveur ?"))||d.alert){
+    b.disabled=true;
+    try{
+      if(d.alert)await sb("/rest/v1/ps_alerts?id=eq."+encodeURIComponent(d.alert),{method:"PATCH",body:{status:d.status},prefer:"return=minimal"});
+      else await sb("/rest/v1/"+d.table+"?"+d.col+"=eq."+encodeURIComponent(d.id),{method:"DELETE"});
+      loadSection();
+    }catch(err){b.disabled=false;alert(err.message)}
+  }
+});
+
+/* ---------- Icônes (SVG intégrés) ---------- */
+const PATHS={
+ home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',
+ scan:'<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M8 9v6M11 9v6M13 9v6M16 9v6"/>',
+ search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+ history:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+ star:'<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.700 9.600 9z"/>',
+ compare:'<path d="M7 5v14M17 5v14M4 9h6M14 15h6"/>',
+ shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ camera:'<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/>',
+ image:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="M5 18l5-5 4 4 2-2 4 4"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+ phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+ trash:'<path d="M5 7h14M10 4h4M7 7l1 13h8l1-13"/>',
+ box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>'
+};
+const icon=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n]}</svg>`;
+
+/* ---------- Accueil ---------- */
+function vHome(){
+  const tile=(go_,i,t,s)=>`<button class="tile" data-go="${go_}">${icon(i)}<b>${t}</b><span>${s}</span></button>`;
+  const recent=history_.slice(0,3).map(h=>{const p=info(h.code);return row(h.code,p.name,(saved[h.code]?.category||"Autres")+" · "+date(h.date),p.image)}).join("");
+  app.innerHTML=`<section class="hero-box"><h1>Scannez. Consultez. Comparez.</h1><p>Les informations disponibles sur vos produits, avec leur source.</p><button data-go="scan">${icon("scan")}Scanner un produit</button></section>
+  <div class="tiles">${tile("search","search","Recherche","Nom, marque, code")}${tile("compare","compare","Comparer","2 ou 3 produits")}${tile("favs","star","Favoris","Vos produits suivis")}${tile("ceo","shield","Espace CEO","Accès autorisé")}</div>
+  <h2 class="title">Mon tableau de bord</h2><div class="kpis">${[["Dans l'historique",history_.length],["Favoris",favs.length],["Fiches locales",Object.keys(locals).length]].map(([l,v])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("")}</div><p class="mut">Données de cet appareil uniquement.</p>
+  <div class="card"><h2>Activité récente</h2>${recent||'<p class="mut">Aucun produit consulté pour le moment.</p>'}${history_.length?'<button data-go="history">Voir tout l\'historique</button>':""}</div>
+  <h2 class="title">Catégories de mon historique</h2><div class="chips wrap">${CATS.map(c=>`<button data-cat="${c}">${c}</button>`).join("")}</div>
+  ${configProblem()?"":`<label class="card check"><input type="checkbox" id="share" ${load("share",false)?"checked":""}><span><b>Partager mes scans anonymement</b><br><span class="mut">Envoie le code, la catégorie, le résultat et l'heure au serveur PRODUCT-SCAN. Désactivé par défaut. Comme tout service web, l'hébergeur peut aussi voir votre adresse IP.</span></span></label>`}
+  <p class="mut">Les fiches en ligne viennent de bases collaboratives qui peuvent être incomplètes. Vérifiez toujours l'emballage.</p>`;
+  $("#share")?.addEventListener("change",e=>save("share",e.target.checked));
+}
+
+$("#logo").innerHTML=icon("scan")+"PRODUCT-SCAN";$("#hcompare").innerHTML=icon("compare");$("#hceo").innerHTML=icon("shield");
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.cat){filter=b.dataset.cat;go("history")}
+  else if(b.dataset.go)go(b.dataset.go);
+  else if(b.dataset.open){ceoOpen=false;openProduct(b.dataset.open)}
+  else if(b.dataset.cmp){toggleCompare(b.dataset.cmp);render()}
+  else if(b.dataset.del&&confirm("Supprimer cette fiche ?")){delete locals[b.dataset.del];save("locals",locals);
+    if(!saved[b.dataset.del]?.online){const c=b.dataset.del;history_=history_.filter(h=>h.code!==c);favs=favs.filter(x=>x!==c);compare=compare.filter(x=>x!==c);delete saved[c];save("history",history_);save("favs",favs);save("saved",saved)}
+    render()}
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&stream)go("scan")});
+render();
+</script>
+</body>
+</html>
